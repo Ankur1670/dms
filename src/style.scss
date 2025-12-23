@@ -1,0 +1,592 @@
+// Import Fonts
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+// --- 1. Define Custom Colors & Fonts ---
+$white:        #FFFFFF;
+$bg-light:     #F4F6F9;
+$blue-primary: #162DFF;
+$blue-dark:    #000E87;
+$gray-text:    #747474;
+$gray-dark:    #363636;
+$dark:#000000;
+
+// Overwrite Bootstrap Defaults
+$primary:   $blue-primary;
+$secondary: $gray-text;
+$body-bg:   $bg-light;
+$body-color: $gray-dark;
+$font-secondry: 'Poppins', sans-serif;
+$font-primary: 'Orbitron', sans-serif;
+
+$theme-colors: (
+  "primary": $primary,
+  "dark-blue": $blue-dark
+);
+
+// --- 2. Import Bootstrap SCSS ---
+@import "bootstrap/scss/bootstrap";
+
+// --- 3. Custom Component Styling ---
+// --- ANIMATIONS ---
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// --- LAYOUT WRAPPERS ---
+.login-page-container {
+    min-height: 100vh;
+    padding: 2rem;
+    background-color: $bg-light;
+}
+.login-card {
+    background-color: $white;
+    width: 100%;
+    max-width: 900px;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: none;
+}
+// Left Panel Image
+.image-panel {
+    background-size: cover;
+    background-position: center;
+    min-height: 600px; // Increased min-height slightly to accommodate the taller registration form
+}
+// Right Panel Form
+.form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+}
+// Logo Styling
+.dms-logo {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: $dark;
+    letter-spacing: 0.15rem;
+    margin-bottom: 1.5rem;
+    
+    span {
+        display: inline-block;      
+        line-height: 1;
+        color: $blue-primary;
+    }
+}
+
+// --- FORM ELEMENTS ---
+.form-label {
+    font-weight: 500;
+    font-size: 0.85rem; // Slightly smaller to match the compact look in the image
+    color: $gray-dark;
+}
+.form-control {
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9rem;
+    color: $gray-text;
+    
+    &::placeholder {
+        color: #aaa;
+        font-weight: 300;
+    }
+    &:focus {
+        border-color: $blue-primary;
+        box-shadow: none;
+        border-width: 1px;
+        // Note: The user preference was "dont use root", colors are hardcoded or mapped via variables above.
+    }
+}
+// Checkbox styling (specific to Register Step 2 image)
+.form-check-input {
+    width: 1.2em;
+    height: 1.2em;
+    border: 1px solid $gray-text; // Darker border for visibility
+    margin-top: 0.15em;
+    &:checked {
+        background-color: $blue-primary;
+        border-color: $blue-primary;
+    }
+    &:focus {
+        box-shadow: none;
+        border-color: $blue-primary;
+    }
+}
+
+// --- BUTTONS ---
+.btn {
+    padding: 0.6rem;
+    font-size: 0.95rem;
+    border-radius: 0.25rem;
+}
+.btn-primary {
+    background-color: $blue-primary;
+    border-color: $blue-primary;
+    font-weight: 500;
+    &:hover {
+        background-color: $blue-dark;
+        border-color: $blue-dark;
+    }
+}
+.btn-outline-primary {
+    color: $blue-primary;
+    border-color: $blue-primary;
+    &:hover {
+        color: $white;
+        background-color: $blue-primary;
+        border-color: $blue-primary;
+    }
+}
+
+// --- LINKS ---
+.text-secondary-link {
+    color: $gray-text !important;
+    font-size: 0.85rem;
+    &:hover {
+        color: $gray-dark !important;
+    }
+}
+// Typography utilities
+.small {
+    font-size: 0.8rem;
+}
+// ... (Your existing SCSS Code) ...
+
+// --- NAVBAR SPECIFIC FIXES (Matching Image) ---
+
+// 1. Top Navbar Background & Spacing
+.custom-navbar {
+    background-color: $blue-dark !important;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+// 2. Logo Font (Orbitron)
+.dmc-logo {
+    font-family: $font-primary; // Uses your defined Orbitron font
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    margin-right: 3rem; // Push links away slightly
+}
+
+// 3. Navigation Links
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    
+    &:hover {
+        color: $white;
+    }
+}
+
+// 4. Wallet Widget (Split Style)
+.wallet-widget {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    height: 38px;
+
+    .wallet-label {
+        color: $white;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        font-size: 0.9rem;
+        background-color: transparent; 
+    }
+
+    .wallet-value {
+        background-color: $white;
+        color: $blue-dark;
+        font-weight: 600;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        font-size: 0.9rem;
+    }
+}
+
+// 5. Vertical Divider
+.nav-divider {
+    height: 40px;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+// 6. User Profile
+.user-profile {
+    cursor: pointer;
+    
+    .user-name {
+        color: $white;
+        font-size: 0.95rem;
+        font-weight: 400;
+    }
+    
+    .dropdown-arrow {
+        color: $white;
+        font-size: 0.7rem;
+        opacity: 0.8;
+    }
+
+    .profile-img {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+}
+
+// 7. Sub-Navbar (Gray Bar)
+.sub-nav {
+    background-color: $bg-light; // Matches your $bg-light variable
+    border-bottom: 1px solid #e0e0e0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    .nav-link {
+        color: $gray-dark !important;
+        font-weight: 500;
+        margin-right: 2rem;
+        font-size: 0.95rem;
+
+        &:hover {
+            color: $blue-primary !important;
+        }
+    }
+}
+// ... existing code ...
+
+// Active Link style for the Sub-nav
+.sub-nav {
+    // ... existing sub-nav styles ...
+    
+    .nav-link.active-link {
+        color: $blue-primary !important;
+        font-weight: 700;
+        border-bottom: 2px solid $blue-primary; // Optional underline
+    }
+}
+// --- HERO SECTION ---
+.banner {
+    background-size: cover;
+    background-position: center;
+    // Increase height to match image
+    min-height: 600px; 
+    position: relative;
+    padding-top: 80px; // Push content down from navbar
+    padding-bottom: 120px; // Space for the overlapping search bar
+}
+// --- BANNER LAYOUT ---
+.banner {
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.banner-text-content {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    .banner-title {
+        font-family: $headings-font-family;
+        font-size: 3.5rem;
+        font-weight: 700;
+    }
+    .banner-subtitle {
+        font-size: 2.5rem;
+        font-weight: 500;
+    }
+}
+
+// --- SEARCH BAR STYLING ---
+.search-bar-container {
+    // This creates the clean white strip look
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+// Vertical Dividers
+.border-end {
+    border-right: 1px solid #e0e0e0 !important; // Light gray divider like image
+}
+
+.input-group-custom {
+    display: flex;
+    align-items: center;
+    height: 100%;
+   
+    
+    // Icon Styling
+    .input-icon {
+        font-size: 1rem;
+        color: #000; // Solid black icon
+        margin-right: 10px;
+    }
+
+    // Input Field Styling
+    .form-control {
+        border: none !important;
+        background: transparent !important;
+        padding: 0;
+        font-size: 0.95rem;
+        color: #000;
+        
+        &::placeholder {
+            color: #000; // Solid black placeholder text
+            font-weight: 400;
+            opacity: 1;
+        }
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}
+
+// Search Button
+.btn-search {
+    background-color: $blue-dark; // Your dark blue color
+    border: none;
+    border-radius: 4px; // Slightly square corners like image
+    height: 45px;
+    font-weight: 500;
+    
+    &:hover {
+        background-color: lighten($blue-dark, 10%);
+    }
+}
+
+// --- MOBILE RESPONSIVE ---
+@media (max-width: 991px) {
+    .search-bar-container form {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .input-group-custom {
+        width: 100%;
+        border-right: none !important;
+        border-bottom: 1px solid #e0e0e0; // Horizontal lines on mobile
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+    
+    .btn-search {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: $gray-dark;
+}
+
+// --- COLORS ---
+$blue-dark: #000E87; // The deep blue from the header/buttons
+$gray-light: #f8f9fa;
+$text-muted: #6c757d;
+
+// --- UTILITIES ---
+.bg-dark-blue {
+    background-color: $blue-dark !important;
+}
+.text-dark-blue {
+    color: $blue-dark !important;
+}
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+// --- BUTTONS ---
+.btn-dark-blue {
+    background-color: $blue-dark;
+    border-color: $blue-dark;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background-color: lighten($blue-dark, 5%);
+        border-color: lighten($blue-dark, 5%);
+        transform: translateY(-1px);
+    }
+}
+
+.btn-outline-dark-blue {
+    color: $blue-dark;
+    border: 1px solid $blue-dark;
+    background: transparent;
+    
+    &:hover {
+        background-color: $blue-dark;
+        color: white;
+    }
+}
+
+// --- FORM ELEMENTS ---
+.form-check-input {
+    cursor: pointer;
+    &:checked {
+        background-color: $blue-dark;
+        border-color: $blue-dark;
+    }
+}
+
+// --- CARD STYLING ---
+.result-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .object-fit-cover {
+        object-fit: cover;
+    }
+}
+
+// --- SLIDER STYLING (Custom visual) ---
+.filter-sidebar {
+    .form-switch .form-check-input {
+        width: 2.5em;
+        &:checked {
+            background-color: #363636; // Dark toggle color
+            border-color: #363636;
+        }
+    }
+}
+// ... existing styles ...
+
+// Sticky Sidebar Support
+.sticky-sidebar {
+    position: -webkit-sticky; /* Safari */
+    position: sticky;
+    top: 20px; /* How far from the top to stick */
+    align-self: start; /* Helps with flexbox containers */
+    height: fit-content;
+}
+
+// Ensure the form inputs in filters look like the image
+.filter-sidebar {
+    .form-check-input {
+        &:checked {
+            background-color: $blue-dark; // Use your defined blue variable
+            border-color: $blue-dark;
+        }
+    }
+}
+
+
+
+
+
+
+// DashboardSummary.scss
+
+.dashboard-section {
+  padding: 2rem 0;
+  font-family: 'Poppins', sans-serif; // Assuming you use Poppins as per your usual setup
+
+
+  // --- Left Side: Table Styles ---
+  .bookings-card {
+    // background: #fff;
+    
+    .table-responsive {
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+    }
+
+    .table {
+      margin-bottom: 0;
+      
+      thead {
+        background-color: #f8f9fa; // Light gray header bg
+        
+        th {
+          border-bottom: none;
+          color: #212529;
+          font-weight: 600;
+          font-size: 0.9rem;
+          padding: 1rem;
+          white-space: nowrap;
+        }
+      }
+
+      tbody {
+        td {
+          vertical-align: middle;
+          padding: 1rem;
+          font-size: 0.9rem;
+          color: #333;
+          border-top: 1px solid #f0f0f0;
+        }
+      }
+    }
+
+    // Status Colors
+    .status-confirmed {
+      color: #28a745; // Green
+      font-weight: 600;
+    }
+    .status-pending {
+      color: #ffc107; // Yellow/Orange
+      font-weight: 600;
+    }
+    .status-cancelled {
+      color: #dc3545; // Red
+      font-weight: 600;
+    }
+    
+    .view-all-link {
+      color: #0d6efd;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // --- Right Side: Notifications Styles ---
+  .notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .notification-item {
+      background-color: #FFF9E5; // The specific beige/yellow color
+      padding: 1rem;
+      border-radius: 6px;
+      
+      p {
+        margin-bottom: 0.5rem;
+        font-size: 0.85rem;
+        color: #212529;
+        line-height: 1.5;
+        
+        strong {
+          font-weight: 600;
+        }
+      }
+
+      .notif-date {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
